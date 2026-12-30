@@ -1,0 +1,46 @@
+name: 自动更新纳指标普实盘数据
+
+on:
+  workflow_dispatch: # 允许在 GitHub 网页上随时手动点按钮立刻更新
+  schedule:
+    # GitHub 使用 UTC 时间（北京时间 = UTC + 8小时），以下为周一至周五自动执行（非秒级实时）：
+    - cron: '25 2 * * 1-5'   # 北京时间 10:25（早盘）
+    - cron: '30 6 * * 1-5'   # 北京时间 14:30（尾盘黄金决策窗口）
+    - cron: '10 7 * * 1-5'   # 北京时间 15:10（收盘定格）
+    - cron: '0 13 * * 1-5'   # 北京时间 21:00（晚间刷新场外限额与最新公告）
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. 拉取仓库文件
+        uses: actions/checkout@v4
+
+      - name: 2. 准备 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. 安装网络请求与PDF解析组件
+        run: pip install requests pypdf
+
+      - name: 4. 抓取最新实盘行情、溢价率、代销限额与公告持久化解析
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: python fetch_data.py
+
+      - name: 5. 保存最新 data.json 与 notice_state.json 回仓库
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data.json notice_state.json
+          if git diff --staged --quiet; then
+            echo "数据无变化，无需提交"
+          else
+            git commit -m "chore: 自动更新V3实盘数据与公告状态 ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
