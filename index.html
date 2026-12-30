@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="纳指标普看板" />
+  <title>纳指标普ETF 全景看板 V3</title>
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --card: #ffffff;
+      --text: #181a20;
+      --muted: #848b99;
+      --subtle: #f1f3f7;
+      --border: #ebeef3;
+      --purple: #6046ff;
+      --purple-soft: #f0edff;
+      --red: #e53935;
+      --red-soft: #fff1f0;
+      --green: #0ea65b;
+      --green-soft: #eafaf1;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+    .app { max-width: 520px; margin: 0 auto; padding: 14px 14px 36px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+    .title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
+    .title span { color: var(--purple); }
+    .v-badge { font-size: 10px; font-weight: 800; background: var(--purple-soft); color: var(--purple); padding: 2px 6px; border-radius: 6px; font-style: normal; }
+    .refresh-btn { border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .refresh-btn:active { transform: scale(0.96); }
+
+    .schedule-banner {
+      background: #eef2ff;
+      border: 1px solid #dbeafe;
+      color: #3730a3;
+      font-size: 11px;
+      line-height: 1.5;
+      padding: 8px 10px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+    .demo-banner {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .index-switch { display: grid; grid-template-columns: 1fr 1fr; background: #e9ecf3; padding: 4px; border-radius: 999px; margin-bottom: 10px; }
+    .index-btn { border: none; background: transparent; padding: 9px 0; border-radius: 999px; font-size: 15px; font-weight: 700; color: #5b6270; cursor: pointer; transition: all 0.18s ease; }
+    .index-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+    .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 10px; padding: 0 2px; gap: 8px; flex-wrap: wrap; }
+    .health-pill { background: var(--green-soft); color: var(--green); font-weight: 600; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+
+    .search-box { position: relative; margin-bottom: 12px; }
+    .search-box input { width: 100%; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 10px 14px 10px 36px; font-size: 14px; outline: none; color: var(--text); }
+    .search-box input:focus { border-color: var(--purple); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+
+    .subnav { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .subtabs { display: flex; gap: 20px; }
+    .subtab { background: none; border: none; padding: 8px 2px 10px; font-size: 15px; font-weight: 700; color: var(--muted); position: relative; cursor: pointer; }
+    .subtab.active { color: var(--text); }
+    .subtab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: var(--purple); }
+    .sort-btn { border: 1px solid var(--border); background: #fff; color: #4b5563; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; margin-bottom: 6px; }
+
+    .filter-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 4px; scrollbar-width: none; }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: #525866; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .chip.active { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+
+    .summary-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 10px; padding: 0 2px; flex-wrap: wrap; gap: 6px; }
+    .summary-bar strong { color: var(--text); }
+    .summary-green { color: var(--green); font-weight: 700; }
+
+    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 14px; box-shadow: 0 2px 10px rgba(18, 24, 40, 0.04); border: 1.5px solid transparent; transition: transform 0.12s ease; }
+    .card.clickable { cursor: pointer; }
+    .card.clickable:active { transform: scale(0.99); }
+    .card.low-premium { border-color: var(--green); background: linear-gradient(180deg, #f3fdf7 0%, #ffffff 42%); }
+    .card.needs-verify { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%); }
+
+    .etf-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .etf-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fund-name { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .fund-code { font-size: 12px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .focus-pill { background: var(--green); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+    .etf-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .etf-ytd { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .etf-right { text-align: right; flex-shrink: 0; }
+    .prem-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
+    .prem-label { font-size: 11px; color: var(--muted); }
+    .prem-val { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .price-row { margin-top: 4px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .basis-tag { margin-top: 4px; font-size: 10px; color: var(--muted); background: var(--subtle); display: inline-block; padding: 2px 6px; border-radius: 6px; }
+
+    .card-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #ebeef3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #8c93a3;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .off-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .off-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .mini-tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--subtle); color: #5b6270; }
+    .mini-tag.cls-a { background: #eef2ff; color: #4338ca; }
+    .mini-tag.cls-c { background: #fff7ed; color: #c2410c; }
+    .mini-tag.cls-if { background: #ecfdf5; color: #047857; }
+    .ytd-inline { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; background: #f8f9fc; border-radius: 11px; padding: 9px 8px; border: 1px solid #eef0f5; }
+    .col-box { display: flex; flex-direction: column; justify-content: center; }
+    .col-box + .col-box { border-left: 1px solid #e6e9f0; padding-left: 8px; }
+    .col-label { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+    .col-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .col-sub { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .col-sub.synced { color: var(--purple); font-weight: 700; }
+    .col-sub.verify { color: var(--amber); font-weight: 700; }
+
+    .conflict-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; line-height: 1.25; width: fit-content; }
+    .conflict-safe { background: var(--green-soft); color: var(--green); }
+    .conflict-warn { background: var(--amber-soft); color: var(--amber); }
+    .conflict-danger { background: var(--red-soft); color: var(--red); }
+
+    .upcoming-bar { margin-top: 8px; background: #fff1f0; border: 1px solid #fecaca; color: #b91c1c; font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 8px; line-height: 1.4; }
+    .verify-bar { margin-top: 8px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 8px; line-height: 1.4; }
+    .notice-bar { margin-top: 6px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11px; padding: 6px 8px; border-radius: 8px; line-height: 1.4; }
+
+    .up { color: var(--red); }
+    .down { color: var(--green); }
+    .muted-val { color: #9ca3af; }
+    .paused { color: var(--red); font-size: 14px; }
+    .open-val { color: var(--green); }
+    .warn-val { color: var(--amber); font-size: 14px; }
+
+    .footer-note { margin-top: 22px; font-size: 11px; color: var(--muted); line-height: 1.7; padding: 0 4px; }
+    .modal-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); display: none; align-items: flex-end; justify-content: center; z-index: 999; }
+    .modal-mask.show { display: flex; }
+    .modal-sheet { width: 100%; max-width: 520px; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px)); max-height: 85vh; overflow-y: auto; animation: slideUp 0.2s ease; }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .modal-close { border: none; background: var(--subtle); width: 28px; height: 28px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #4b5563; flex-shrink: 0; }
+    .modal-section { background: #f8f9fc; border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.6; }
+    .modal-section h4 { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+    .modal-link { display: inline-block; margin-top: 4px; color: var(--purple); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .empty-state { text-align: center; padding: 36px 12px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">纳指标普ETF <span>全景看板</span> <em class="v-badge">V3</em></div>
+      <button class="refresh-btn" id="refreshBtn" title="仅重新读取云端最新快照，不触发实时爬虫">🔄 重载快照</button>
+    </div>
+
+    <div class="schedule-banner" id="scheduleBanner">
+      ⏱️ <b>定时快照（非秒级实时）</b>：工作日 10:25 / 14:30 / 15:10 / 21:00 自动抓取；「重载快照」仅读取最新已生成数据，如需立刻重抓请前往 GitHub Actions 手动点 Run workflow。
+    </div>
+
+    <div class="demo-banner" id="demoBanner">
+      <strong>当前展示 V3 初始化数据：</strong>请到你的 GitHub 仓库顶部点击 <b>Actions</b> → 左侧选 <b>自动更新纳指标普实盘数据</b> → 点 <b>Run workflow</b> 跑一次（约 35 秒），再回来点「重载快照」，即可切换为今日实盘数据并启用公告持久化！
+    </div>
+
+    <div class="index-switch">
+      <button class="index-btn" data-index="nasdaq100">纳指100</button>
+      <button class="index-btn active" data-index="sp500">标普500</button>
+    </div>
+
+    <div class="meta-row">
+      <div id="updateMeta">正在加载最新快照...</div>
+      <div class="health-pill" id="healthPill" style="display:none;"></div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="搜索基金名称 / 代码（如 513650、021000、096001）" />
+    </div>
+
+    <div class="subnav">
+      <div class="subtabs">
+        <button class="subtab active" data-tab="on">场内基金</button>
+        <button class="subtab" data-tab="off">场外基金</button>
+      </div>
+      <button class="sort-btn" id="sortBtn">按溢价率 ↑</button>
+    </div>
+
+    <div class="filter-chips" id="filterChips" style="display:none;"></div>
+    <div class="summary-bar" id="summaryBar"></div>
+    <div class="card-list" id="cardList"></div>
+
+    <div class="footer-note">
+      <div><b>非秒级实时提示</b>：本工具托管于免费 GitHub Pages，依托定时任务抓快照，下单前请以券商/基金App实时盘口与最新公告为准。</div>
+      <div><b>V3 防回弹与防错机制</b>：回溯 365 天限购公告并持久化保存至 <code>notice_state.json</code>，已过 14 天也不会回弹旧数字；遇分渠道或歧义公告不瞎覆盖，自动标黄「待核对」并附原文链接。</div>
+      <div style="margin-top:6px;">仅供参考，不构成投资建议</div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="fund-name" id="modalTitle"></div>
+          <div class="fund-code" id="modalCode" style="margin-top:3px;"></div>
+        </div>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      data: null,
+      index: 'sp500',
+      tab: 'on',
+      search: '',
+      onSort: 'premium',
+      offSort: 'direct',
+      offFilter: 'all',
+    };
+
+    const fmtPct = (v, withSign = true) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '--';
+      const n = Number(v);
+      return `${withSign && n > 0 ? '+' : ''}${n.toFixed(2)}%`;
+    };
+
+    const fmtLimit = (v, isDirect = false, needsVerify = false) => {
+      if (isDirect && needsVerify) {
+        return { text: '待核对', cls: 'warn-val' };
+      }
+      if (v === null || v === undefined) {
+        return { text: isDirect ? '同代销' : '待核对', cls: 'muted-val' };
+      }
+      if (v === 0) return { text: '已暂停', cls: 'paused' };
+      if (v === -1) return { text: '不限额', cls: 'open-val' };
+      if (v >= 10000) {
+        const w = v / 10000;
+        return { text: `${Number.isInteger(w) ? w : w.toFixed(1)}万元`, cls: 'open-val' };
+      }
+      return { text: `${v}元`, cls: 'open-val' };
+    };
+
+    const sortLimitVal = (v) => {
+      if (v === -1) return 1e9;
+      if (v === null || v === undefined) return -1;
+      return v;
+    };
+
+    async function loadData() {
+      const btn = document.getElementById('refreshBtn');
+      btn.textContent = '加载中...';
+      try {
+        const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        state.data = await resp.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById('cardList').innerHTML =
+          `<div class="empty-state">加载 data.json 失败：${err.message}<br/>请确认已开启 GitHub Pages 且仓库内存在 data.json。</div>`;
+      } finally {
+        btn.textContent = '🔄 重载快照';
+      }
+    }
+
+    function renderMeta() {
+      const d = state.data;
+      document.getElementById('demoBanner').style.display = d.is_demo ? 'block' : 'none';
+      document.getElementById('updateMeta').textContent =
+        `快照时间 ${d.updated_at || '--'}`;
+      const hp = document.getElementById('healthPill');
+      if (!d.is_demo && d.health) {
+        hp.style.display = 'inline-block';
+        hp.textContent = `已同步 ${d.health.etf_ok}/${d.health.etf_total} ETF · ${d.health.off_ok}/${d.health.off_total} 场外`;
+      } else {
+        hp.style.display = 'none';
+      }
+    }
+
+    function renderFilterChips() {
+      const box = document.getElementById('filterChips');
+      if (state.tab === 'on') { box.style.display = 'none'; return; }
+      box.style.display = 'flex';
+      const chips = [
+        { id: 'all', label: '全部基金' },
+        { id: 'buyable', label: '仅看今日可买' },
+        { id: 'no_c', label: '仅看A/I/F/D(避开C类)' },
+        { id: 'verify', label: '⚠️ 待核对/有新公告' },
+      ];
+      box.innerHTML = chips.map(c =>
+        `<button class="chip ${state.offFilter === c.id ? 'active' : ''}" data-filter="${c.id}">${c.label}</button>`
+      ).join('');
+      box.querySelectorAll('.chip').forEach(el => {
+        el.onclick = () => { state.offFilter = el.dataset.filter; renderAll(); };
+      });
+    }
+
+    function renderSortBtn() {
+      const btn = document.getElementById('sortBtn');
+      if (state.tab === 'on') {
+        const labels = { premium: '按溢价率 ↑', scale: '按规模 ↓', ytd: '按年初至今 ↓' };
+        btn.textContent = labels[state.onSort];
+      } else {
+        const labels = { direct: '按直销额度 ↓', agency: '按代销额度 ↓', ytd: '按年初至今 ↓' };
+        btn.textContent = labels[state.offSort];
+      }
+    }
+
+    function renderOnExchange() {
+      const d = state.data;
+      const threshold = d.premium_alert_threshold ?? 1.5;
+      const kw = state.search.trim().toLowerCase();
+      let list = [...(d.on_exchange[state.index] || [])];
+      if (kw) list = list.filter(x => x.name.toLowerCase().includes(kw) || x.code.includes(kw));
+
+      if (state.onSort === 'premium') list.sort((a, b) => (a.premium_rate ?? 9999) - (b.premium_rate ?? 9999));
+      else if (state.onSort === 'scale') list.sort((a, b) => (b.scale_yi ?? -1) - (a.scale_yi ?? -1));
+      else list.sort((a, b) => (b.ytd ?? -9999) - (a.ytd ?? -9999));
+
+      const validPrem = list.map(x => x.premium_rate).filter(v => v !== null && v !== undefined);
+      const avgPrem = validPrem.length ? (validPrem.reduce((a, b) => a + b, 0) / validPrem.length) : null;
+
+      document.getElementById('summaryBar').innerHTML = `
+        <div><strong>${list.length} 只</strong> · 平均溢价率 <strong class="${avgPrem !== null && avgPrem <= threshold ? 'down' : 'up'}">${fmtPct(avgPrem)}</strong></div>
+        <div>低溢价提醒线 ≤ <span class="summary-green">${threshold.toFixed(1)}%</span></div>
+      `;
+
+      const container = document.getElementById('cardList');
+      if (!list.length) { container.innerHTML = `<div class="empty-state">没有匹配的场内ETF</div>`; return; }
+
+      container.innerHTML = list.map(item => {
+        const isLow = item.premium_rate !== null && item.premium_rate <= threshold;
+        const premCls = item.premium_rate === null ? 'muted-val' : (isLow ? 'down' : 'up');
+        const chgCls = item.change_pct === null ? 'muted-val' : (item.change_pct >= 0 ? 'up' : 'down');
+        const ytdCls = item.ytd === null ? 'muted-val' : (item.ytd >= 0 ? 'up' : 'down');
+        const snapTime = item.synced_at || d.on_exchange_updated || '--';
+        return `
+          <div class="card ${isLow ? 'low-premium' : ''}">
+            <div class="etf-top">
+              <div>
+                <div class="etf-name-row">
+                  <span class="fund-name">${item.name}</span>
+                  <span class="fund-code">${item.code}</span>
+                  ${isLow ? '<span class="focus-pill">可关注</span>' : ''}
+                </div>
+                <div class="etf-sub">费率 ${item.fee || '--'}${item.fee_source ? `(${item.fee_source})` : ''} · 规模 ${item.scale_yi ? item.scale_yi + '亿' : '--'}</div>
+                <div class="etf-ytd">年初至今 <strong class="${ytdCls}">${fmtPct(item.ytd)}</strong></div>
+              </div>
+              <div class="etf-right">
+                <div class="prem-row">
+                  <span class="prem-label">溢价率</span>
+                  <span class="prem-val ${premCls}">${fmtPct(item.premium_rate)}</span>
+                </div>
+                <div class="price-row">
+                  <span class="prem-label" style="margin-right:4px;">现价</span>
+                  <span>${item.price !== null ? item.price.toFixed(3) : '--'}</span>
+                  <span class="${chgCls}" style="margin-left:4px;font-size:12px;">${fmtPct(item.change_pct)}</span>
+                </div>
+                <div class="basis-tag">${item.premium_basis || '实盘估值'}</div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span>快照更新 ${snapTime}</span>
+              <span>定时抓取 · 非秒级实时</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOffExchange() {
+      const d = state.data;
+      const kw = state.search.trim().toLowerCase();
+      let list = [...(d.off_exchange[state.index] || [])];
+
+      if (kw) list = list.filter(x => x.name.toLowerCase().includes(kw) || x.code.includes(kw));
+      if (state.offFilter === 'buyable') list = list.filter(x => (x.direct_limit && x.direct_limit !== 0) || (x.agency_limit && x.agency_limit !== 0));
+      else if (state.offFilter === 'no_c') list = list.filter(x => x.share_class !== 'C类');
+      else if (state.offFilter === 'verify') list = list.filter(x => x.direct_needs_verify || x.has_recent_notice || x.upcoming_hint);
+
+      if (state.offSort === 'direct') list.sort((a, b) => sortLimitVal(b.direct_limit) - sortLimitVal(a.direct_limit) || sortLimitVal(b.agency_limit) - sortLimitVal(a.agency_limit));
+      else if (state.offSort === 'agency') list.sort((a, b) => sortLimitVal(b.agency_limit) - sortLimitVal(a.agency_limit) || sortLimitVal(b.direct_limit) - sortLimitVal(a.direct_limit));
+      else list.sort((a, b) => (b.ytd ?? -9999) - (a.ytd ?? -9999));
+
+      const buyableCnt = list.filter(x => (x.direct_limit && x.direct_limit !== 0) || (x.agency_limit && x.agency_limit !== 0)).length;
+      const pausedCnt = list.length - buyableCnt;
+      const directSum = list.reduce((acc, x) => acc + (!x.direct_needs_verify && x.direct_limit > 0 ? x.direct_limit : 0), 0);
+      const agencySum = list.reduce((acc, x) => acc + (x.agency_limit > 0 ? x.agency_limit : 0), 0);
+
+      document.getElementById('summaryBar').innerHTML = `
+        <div><strong>${list.length} 只</strong> · 可买 <span class="summary-green">${buyableCnt}</span> · 暂停 ${pausedCnt}</div>
+        <div>直销合计 <strong>${directSum}元</strong> · 代销合计 <strong>${agencySum}元</strong></div>
+      `;
+
+      const container = document.getElementById('cardList');
+      if (!list.length) { container.innerHTML = `<div class="empty-state">当前筛选条件下暂无基金</div>`; return; }
+
+      container.innerHTML = list.map((item, idx) => {
+        const directFmt = fmtLimit(item.direct_limit, true, item.direct_needs_verify);
+        const agencyFmt = fmtLimit(item.agency_limit, false, false);
+        const ytdCls = item.ytd === null ? 'muted-val' : (item.ytd >= 0 ? 'up' : 'down');
+        const clsStyle = item.share_class === 'C类' ? 'cls-c' : (item.share_class === 'I类' || item.share_class === 'F类' ? 'cls-if' : 'cls-a');
+        const confCls = item.conflict_level === 'safe' ? 'conflict-safe' : (item.conflict_level === 'danger' ? 'conflict-danger' : 'conflict-warn');
+        const recentNotice = (item.notices || []).find(n => n.is_recent);
+        const parsedSum = recentNotice && recentNotice.parsed && recentNotice.parsed.summary ? `【${recentNotice.parsed.summary}】` : '';
+        const snapTime = item.synced_at || d.off_exchange_updated || '--';
+        const directSubCls = item.direct_needs_verify ? 'verify' : (item.direct_auto_synced ? 'synced' : '');
+        const directSrcLabel = item.direct_needs_verify ? '直销: 待核对' : (item.direct_auto_synced ? '直销: 公告持久化' : '直销: 规则底表');
+
+        return `
+          <div class="card clickable ${item.direct_needs_verify ? 'needs-verify' : ''}" data-off-idx="${idx}">
+            <div class="off-head">
+              <div>
+                <div class="fund-name">${item.name}</div>
+                <div class="off-tags">
+                  <span class="mini-tag ${clsStyle}">${item.share_class}</span>
+                  <span class="mini-tag">${item.fund_type}</span>
+                  <span class="fund-code">${item.code}</span>
+                </div>
+              </div>
+              <div class="ytd-inline">今年 <strong class="${ytdCls}">${fmtPct(item.ytd)}</strong></div>
+            </div>
+
+            <div class="three-col">
+              <div class="col-box">
+                <div class="col-label">直销 / 日</div>
+                <div class="col-val ${directFmt.cls}">${directFmt.text}</div>
+                <div class="col-sub ${directSubCls}">${item.direct_note || '官网/App'}</div>
+              </div>
+              <div class="col-box">
+                <div class="col-label">代销 / 日</div>
+                <div class="col-val ${agencyFmt.cls}">${agencyFmt.text}</div>
+                <div class="col-sub">${item.agency_status || '天天基金'}</div>
+              </div>
+              <div class="col-box">
+                <div class="col-label">冲突说明 (点看详情)</div>
+                <div class="conflict-pill ${confCls}">${item.conflict_tag || '以公告为准'}</div>
+              </div>
+            </div>
+
+            ${item.verify_warning ? `<div class="verify-bar">${item.verify_warning}</div>` : ''}
+            ${item.upcoming_hint ? `<div class="upcoming-bar">${item.upcoming_hint}</div>` : ''}
+            ${recentNotice ? `<div class="notice-bar">🔔 新公告 (${recentNotice.date})：${recentNotice.title} ${parsedSum}</div>` : ''}
+
+            <div class="card-foot">
+              <span>快照更新 ${snapTime}（非秒级实时）</span>
+              <span>${directSrcLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.card.clickable').forEach(el => {
+        el.onclick = () => openModal(list[Number(el.dataset.offIdx)]);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalCode').textContent =
+        `${item.code} · ${item.share_class} · ${item.fund_type}` +
+        (item.nav ? ` · 最新净值 ${item.nav} (${item.nav_date})` : '');
+
+      const directFmt = fmtLimit(item.direct_limit, true, item.direct_needs_verify);
+      const origDirectFmt = fmtLimit(item.direct_limit, true, false);
+      const agencyFmt = fmtLimit(item.agency_limit, false, false);
+      const noticesHtml = (item.notices && item.notices.length)
+        ? item.notices.map(n => {
+            const pSum = n.parsed && n.parsed.summary
+              ? `<div style="color:${n.parsed.needs_verify ? '#b45309' : '#6046ff'};font-size:12px;font-weight:700;margin-top:2px;">${n.parsed.needs_verify ? '⚠️ 解析待核对' : '🤖 自动提取'}：${n.parsed.summary}${n.parsed.verify_reason ? `（${n.parsed.verify_reason}）` : ''}</div>`
+              : '';
+            return `<div style="margin-bottom:8px;">• <b>[${n.date}]</b> <a href="${n.url || '#'}" target="_blank" rel="noopener" style="color:#181a20;text-decoration:underline;">${n.title}</a>${pSum}</div>`;
+          }).join('')
+        : '<div style="color:#848b99;">365天内未监测到限购/暂停公告</div>';
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-section">
+          <h4>💰 额度对比（定时快照，非秒级实时）</h4>
+          <div>• <b>直销额度：</b><span class="${directFmt.cls}" style="font-weight:700;">${directFmt.text}</span>（${item.direct_note || '基金公司直销'}${item.direct_needs_verify ? `；原参考值：${origDirectFmt.text}` : ''}）</div>
+          <div>• <b>代销额度：</b><span class="${agencyFmt.cls}" style="font-weight:700;">${agencyFmt.text}</span>（实盘状态：${item.agency_status || '--'}）</div>
+          ${item.verify_warning ? `<div style="color:#b45309;font-weight:700;margin-top:4px;">${item.verify_warning}</div>` : ''}
+          ${item.upcoming_hint ? `<div style="color:#b91c1c;font-weight:700;margin-top:4px;">${item.upcoming_hint}</div>` : ''}
+          ${item.fee ? `<div>• <b>综合费率：</b>${item.fee}（其中销售服务费 ${item.sales_fee || '0%'}）</div>` : ''}
+          <div style="font-size:11px;color:#848b99;margin-top:4px;">快照同步时间：${item.synced_at || '--'}</div>
+        </div>
+        <div class="modal-section">
+          <h4>🛡️ 防撞车规则说明</h4>
+          ${item.parsed_conflict_hint ? `<div style="color:#0ea65b;font-weight:700;margin-bottom:4px;">✅ ${item.parsed_conflict_hint}</div>` : ''}
+          <div style="white-space:pre-line;">${item.conflict_detail || '请以基金公司最新限购公告为准。'}</div>
+        </div>
+        <div class="modal-section">
+          <h4>💡 实操建议</h4>
+          <div>${item.tip || '建议优先比对场内ETF溢价率与场外A类费率后再下单。'}</div>
+        </div>
+        <div class="modal-section">
+          <h4>📢 限购公告解析与原文核对</h4>
+          ${noticesHtml}
+          <a class="modal-link" href="https://fundf10.eastmoney.com/jjgg_${item.code}.html" target="_blank" rel="noopener">前往天天基金查看全部公告 →</a>
+        </div>
+      `;
+      document.getElementById('modalMask').classList.add('show');
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      renderMeta();
+      renderFilterChips();
+      renderSortBtn();
+      if (state.tab === 'on') renderOnExchange();
+      else renderOffExchange();
+    }
+
+    document.querySelectorAll('.index-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.index-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.index = btn.dataset.index;
+        renderAll();
+      };
+    });
+
+    document.querySelectorAll('.subtab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tab = btn.dataset.tab;
+        renderAll();
+      };
+    });
+
+    document.getElementById('sortBtn').onclick = () => {
+      if (state.tab === 'on') {
+        const order = ['premium', 'scale', 'ytd'];
+        state.onSort = order[(order.indexOf(state.onSort) + 1) % order.length];
+      } else {
+        const order = ['direct', 'agency', 'ytd'];
+        state.offSort = order[(order.indexOf(state.offSort) + 1) % order.length];
+      }
+      renderAll();
+    };
+
+    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderAll(); };
+    document.getElementById('refreshBtn').onclick = loadData;
+    document.getElementById('modalClose').onclick = () => document.getElementById('modalMask').classList.remove('show');
+    document.getElementById('modalMask').onclick = (e) => { if (e.target.id === 'modalMask') e.target.classList.remove('show'); };
+
+    loadData();
+  </script>
+</body>
+</html>
