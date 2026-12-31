@@ -1,30 +1,30 @@
 {
   "_说明": "由 fetch_data.py 自动维护的持久化公告状态表（GitHub Actions 会自动提交保存）。记录每只场外基金最新被高置信度解析出的限购公告，彻底避免公告超过14天后额度自动回弹为旧数字。",
-  "updated_at": "2026-12-30 21:55",
+  "updated_at": "2026-12-31 11:11",
   "funds": {
     "096001": {
       "code": "096001",
-      "art_code": "AN202610151830479604",
+      "art_code": "AN202612311833420604",
       "title": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202610151830479604.html",
-      "pub_date": "2026-10-15",
-      "effective_date": "2026-10-16",
-      "parsed_limit": 500,
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833420604.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2027-01-04",
+      "parsed_limit": 100,
       "channel_scope": "all_channels",
       "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "10-16起 · 限额500元/日 · 各类份额单独计算，互不冲突"
+      "summary": "01-04起 · 限额100元/日 · 各类份额单独计算，互不冲突"
     },
     "008401": {
       "code": "008401",
-      "art_code": "AN202610151830479604",
+      "art_code": "AN202612311833420604",
       "title": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202610151830479604.html",
-      "pub_date": "2026-10-15",
-      "effective_date": "2026-10-16",
-      "parsed_limit": 500,
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833420604.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2027-01-04",
+      "parsed_limit": 100,
       "channel_scope": "all_channels",
       "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "10-16起 · 限额500元/日 · 各类份额单独计算，互不冲突"
+      "summary": "01-04起 · 限额100元/日 · 各类份额单独计算，互不冲突"
     },
     "022523": {
       "code": "022523",
@@ -100,39 +100,39 @@
     },
     "021778": {
       "code": "021778",
-      "art_code": "AN202612041832362004",
-      "title": "关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)A类、C类及F类人民币份额恢复申购(含转换转入、定期定额和不定额投资)业务的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202612041832362004.html",
-      "pub_date": "2026-12-04",
-      "effective_date": "2026-12-04",
-      "parsed_limit": 200,
+      "art_code": "AN202612311833422411",
+      "title": "广发基金管理有限公司关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)2027年境外主要交易市场节假日暂停申购赎回等业务的公告",
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833422411.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2026-12-31",
+      "parsed_limit": 0,
       "channel_scope": "all_channels",
-      "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "12-04起 · 限额200元/日 · 各类份额单独计算，互不冲突"
+      "conflict_hint": "",
+      "summary": "暂停申购"
     },
     "270042": {
       "code": "270042",
-      "art_code": "AN202612041832362004",
-      "title": "关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)A类、C类及F类人民币份额恢复申购(含转换转入、定期定额和不定额投资)业务的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202612041832362004.html",
-      "pub_date": "2026-12-04",
-      "effective_date": "2026-12-04",
-      "parsed_limit": 5,
+      "art_code": "AN202612311833422411",
+      "title": "广发基金管理有限公司关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)2027年境外主要交易市场节假日暂停申购赎回等业务的公告",
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833422411.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2026-12-31",
+      "parsed_limit": 0,
       "channel_scope": "all_channels",
-      "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "12-04起 · 限额5元/日 · 各类份额单独计算，互不冲突"
+      "conflict_hint": "",
+      "summary": "暂停申购"
     },
     "006479": {
       "code": "006479",
-      "art_code": "AN202612041832362004",
-      "title": "关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)A类、C类及F类人民币份额恢复申购(含转换转入、定期定额和不定额投资)业务的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202612041832362004.html",
-      "pub_date": "2026-12-04",
-      "effective_date": "2026-12-04",
-      "parsed_limit": 5,
+      "art_code": "AN202612311833422411",
+      "title": "广发基金管理有限公司关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)2027年境外主要交易市场节假日暂停申购赎回等业务的公告",
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833422411.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2026-12-31",
+      "parsed_limit": 0,
       "channel_scope": "all_channels",
-      "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "12-04起 · 限额5元/日 · 各类份额单独计算，互不冲突"
+      "conflict_hint": "",
+      "summary": "暂停申购"
     },
     "539001": {
       "code": "539001",
@@ -160,27 +160,27 @@
     },
     "000834": {
       "code": "000834",
-      "art_code": "AN202611271832088827",
+      "art_code": "AN202612311833422407",
       "title": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202611271832088827.html",
-      "pub_date": "2026-11-27",
-      "effective_date": "2026-11-30",
-      "parsed_limit": 50,
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833422407.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2027-01-04",
+      "parsed_limit": 20,
       "channel_scope": "all_channels",
       "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "11-30起 · 限额50元/日 · 各类份额单独计算，互不冲突"
+      "summary": "01-04起 · 限额20元/日 · 各类份额单独计算，互不冲突"
     },
     "008971": {
       "code": "008971",
-      "art_code": "AN202611271832088827",
+      "art_code": "AN202612311833422407",
       "title": "关于大成纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)调整大额申购(含定期定额申购)的公告",
-      "url": "https://fundf10.eastmoney.com/ggxq_AN202611271832088827.html",
-      "pub_date": "2026-11-27",
-      "effective_date": "2026-11-30",
-      "parsed_limit": 50,
+      "url": "https://fundf10.eastmoney.com/ggxq_AN202612311833422407.html",
+      "pub_date": "2026-12-31",
+      "effective_date": "2027-01-04",
+      "parsed_limit": 20,
       "channel_scope": "all_channels",
       "conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-      "summary": "11-30起 · 限额50元/日 · 各类份额单独计算，互不冲突"
+      "summary": "01-04起 · 限额20元/日 · 各类份额单独计算，互不冲突"
     },
     "016055": {
       "code": "016055",
