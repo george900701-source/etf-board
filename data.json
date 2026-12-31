@@ -1,9 +1,9 @@
 {
   "version": "3.0",
   "is_demo": false,
-  "updated_at": "2026-12-31 15:45",
-  "on_exchange_updated": "12-31 15:45",
-  "off_exchange_updated": "12-31 15:45",
+  "updated_at": "2026-12-31 16:13",
+  "on_exchange_updated": "12-31 16:13",
+  "off_exchange_updated": "12-31 16:13",
   "schedule_desc": "工作日定时快照（非秒级实时）：10:25 / 14:30 / 15:10 / 21:00",
   "premium_alert_threshold": 1.5,
   "health": {
@@ -30,7 +30,7 @@
         "premium_rate": 6.98,
         "premium_basis": "盘中IOPV",
         "ytd": 3.07,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159655",
@@ -47,7 +47,7 @@
         "premium_rate": 8.11,
         "premium_basis": "盘中IOPV",
         "ytd": 3.33,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159612",
@@ -55,16 +55,16 @@
         "market": "sz",
         "fee": "0.75%",
         "fee_source": "配置兜底",
-        "scale_yi": 10.17,
+        "scale_yi": 81.79,
         "price": 1.99,
         "change_pct": -1.39,
         "ref_nav": 1.8222,
-        "nav": 1.8372,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "premium_rate": 9.21,
         "premium_basis": "盘中IOPV",
         "ytd": 2.96,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "513500",
@@ -81,7 +81,7 @@
         "premium_rate": 9.95,
         "premium_basis": "盘中IOPV",
         "ytd": 2.96,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       }
     ],
     "nasdaq100": [
@@ -91,16 +91,16 @@
         "market": "sh",
         "fee": "0.65%",
         "fee_source": "配置兜底",
-        "scale_yi": 56.28,
+        "scale_yi": 81.79,
         "price": 2.411,
         "change_pct": -1.43,
         "ref_nav": 2.1124,
-        "nav": 2.1279,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "premium_rate": 14.14,
         "premium_basis": "盘中IOPV",
         "ytd": 4.26,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159513",
@@ -108,16 +108,16 @@
         "market": "sz",
         "fee": "0.65%",
         "fee_source": "配置兜底",
-        "scale_yi": 81.79,
+        "scale_yi": 100.8,
         "price": 1.748,
         "change_pct": -1.41,
         "ref_nav": 1.5307,
-        "nav": 1.1243,
+        "nav": 1.5419,
         "nav_date": "2026-12-29",
         "premium_rate": 14.2,
         "premium_basis": "盘中IOPV",
         "ytd": 3.74,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159632",
@@ -133,8 +133,8 @@
         "nav_date": "2026-12-29",
         "premium_rate": 15.25,
         "premium_basis": "盘中IOPV",
-        "ytd": 4.6,
-        "synced_at": "12-31 15:45"
+        "ytd": 2.44,
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "513390",
@@ -151,7 +151,7 @@
         "premium_rate": 15.49,
         "premium_basis": "盘中IOPV",
         "ytd": 4.52,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159660",
@@ -168,7 +168,7 @@
         "premium_rate": 15.61,
         "premium_basis": "盘中IOPV",
         "ytd": 4.59,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "513870",
@@ -185,7 +185,7 @@
         "premium_rate": 16.33,
         "premium_basis": "盘中IOPV",
         "ytd": 4.57,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159659",
@@ -202,7 +202,7 @@
         "premium_rate": 16.71,
         "premium_basis": "盘中IOPV",
         "ytd": 4.9,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159501",
@@ -210,16 +210,16 @@
         "market": "sz",
         "fee": "0.70%",
         "fee_source": "配置兜底",
-        "scale_yi": 152.58,
+        "scale_yi": 81.79,
         "price": 2.025,
         "change_pct": -1.27,
         "ref_nav": 1.7268,
-        "nav": 1.7395,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "premium_rate": 17.27,
         "premium_basis": "盘中IOPV",
         "ytd": 4.56,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "513300",
@@ -227,16 +227,16 @@
         "market": "sh",
         "fee": "0.80%",
         "fee_source": "配置兜底",
-        "scale_yi": 81.79,
+        "scale_yi": 149.02,
         "price": 2.679,
         "change_pct": -1.14,
         "ref_nav": 2.2833,
-        "nav": 1.1243,
-        "nav_date": "2026-12-29",
+        "nav": 2.2833,
+        "nav_date": "2026-12-30",
         "premium_rate": 17.33,
         "premium_basis": "盘中IOPV",
-        "ytd": 4.56,
-        "synced_at": "12-31 15:45"
+        "ytd": 3.65,
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159696",
@@ -252,8 +252,8 @@
         "nav_date": "2026-12-29",
         "premium_rate": 17.96,
         "premium_basis": "盘中IOPV",
-        "ytd": 2.44,
-        "synced_at": "12-31 15:45"
+        "ytd": 4.68,
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "159941",
@@ -269,8 +269,8 @@
         "nav_date": "2026-12-29",
         "premium_rate": 17.98,
         "premium_basis": "盘中IOPV",
-        "ytd": 3.77,
-        "synced_at": "12-31 15:45"
+        "ytd": 2.44,
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "513100",
@@ -287,7 +287,7 @@
         "premium_rate": 18.67,
         "premium_basis": "盘中IOPV",
         "ytd": 4.39,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       }
     ]
   },
@@ -314,7 +314,7 @@
         "tip": "长期持有首选A类（免销售服务费）；若通过大成App直销先买货币基金再转换，可大幅降低申购费。",
         "nav": 2.8114,
         "nav_date": "2026-12-29",
-        "ytd": 4.97,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [
@@ -356,7 +356,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "008401",
@@ -371,17 +371,17 @@
         "upcoming_hint": "⏰ 预告：01-04起调为100元",
         "verify_warning": "",
         "parsed_conflict_hint": "公告实锤：各类份额单独计算，互不冲突",
-        "agency_limit": 10,
-        "agency_status": "限大额",
+        "agency_limit": 0,
+        "agency_status": "暂停申购",
         "conflict_tag": "A/C独立·有服务费",
         "conflict_level": "warn",
         "conflict_detail": "1. 与A类(096001)按份额独立计额，可同日叠加买。\n2. C类免申购费但每年按日计提约0.30%销售服务费，长期持有（超过1~2年）成本高于A类，仅适合短期占位或急需加仓额度时补充使用。",
         "tip": "长期定投不建议主买C类，除非A类额度完全不够且场内溢价过高。",
-        "nav": 2.7927,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "ytd": 4.7,
         "fee": null,
-        "sales_fee": null,
+        "sales_fee": "0%",
         "notices": [
           {
             "title": "关于大成标普500等权重指数证券投资基金调整大额申购(含定期定额申购)的公告",
@@ -421,7 +421,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "017641",
@@ -468,7 +468,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "019305",
@@ -489,11 +489,11 @@
         "conflict_level": "danger",
         "conflict_detail": "与摩根标普500 A类(017641)完全共享同一单日限额，且全渠道合并计算，同时下单会撞车失败。",
         "tip": "优先买A类(017641)，C类长期持有有销售服务费损耗。",
-        "nav": 1.6128,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "ytd": 3.46,
         "fee": null,
-        "sales_fee": null,
+        "sales_fee": "0%",
         "notices": [
           {
             "title": "摩根基金管理(中国)有限公司关于旗下部分基金调整申购、定期定额投资及转换转入业务限制规则的公告",
@@ -515,7 +515,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "022523",
@@ -562,7 +562,7 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "007721",
@@ -618,7 +618,7 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "050025",
@@ -639,56 +639,9 @@
         "conflict_level": "danger",
         "conflict_detail": "博时标普500联接A(050025)与C(006075)合并计算单日限额，同一账户在不同代销平台下单也会合并统计。",
         "tip": "老牌标普联接基金，额度稀缺，开放时建议紧盯公告。",
-        "nav": 1.1243,
+        "nav": 5.349,
         "nav_date": "2026-12-29",
         "ytd": 3.35,
-        "fee": null,
-        "sales_fee": "0%",
-        "notices": [
-          {
-            "title": "博时标普500交易型开放式指数证券投资基金联接基金2026年境外主要市场节假日暂停申购、赎回等交易类业务公告",
-            "date": "2026-12-09",
-            "art_code": "AN202612091832500240",
-            "url": "https://fundf10.eastmoney.com/ggxq_AN202612091832500240.html",
-            "is_recent": false,
-            "in_lookback": true,
-            "parsed": {
-              "parsed_limit": 0,
-              "effective_date": null,
-              "conflict_hint": null,
-              "channel_scope": "all_channels",
-              "confidence": "high",
-              "needs_verify": false,
-              "verify_reason": "",
-              "summary": "暂停申购"
-            }
-          }
-        ],
-        "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
-      },
-      {
-        "code": "006075",
-        "name": "博时标普500ETF联接C",
-        "share_class": "C类",
-        "fund_type": "联接",
-        "direct_limit": 0,
-        "direct_note": "博时基金App直销",
-        "direct_source_type": "rule",
-        "direct_auto_synced": false,
-        "direct_needs_verify": false,
-        "upcoming_hint": "",
-        "verify_warning": "",
-        "parsed_conflict_hint": "",
-        "agency_limit": 0,
-        "agency_status": "暂停申购",
-        "conflict_tag": "与050025合并",
-        "conflict_level": "danger",
-        "conflict_detail": "与博时标普500联接A(050025)共用限额，不可重复申购。",
-        "tip": "长期配置优先选A类(050025)。",
-        "nav": 5.1732,
-        "nav_date": "2026-12-29",
-        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [
@@ -712,7 +665,54 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
+      },
+      {
+        "code": "006075",
+        "name": "博时标普500ETF联接C",
+        "share_class": "C类",
+        "fund_type": "联接",
+        "direct_limit": 0,
+        "direct_note": "博时基金App直销",
+        "direct_source_type": "rule",
+        "direct_auto_synced": false,
+        "direct_needs_verify": false,
+        "upcoming_hint": "",
+        "verify_warning": "",
+        "parsed_conflict_hint": "",
+        "agency_limit": 0,
+        "agency_status": "暂停申购",
+        "conflict_tag": "与050025合并",
+        "conflict_level": "danger",
+        "conflict_detail": "与博时标普500联接A(050025)共用限额，不可重复申购。",
+        "tip": "长期配置优先选A类(050025)。",
+        "nav": 5.1732,
+        "nav_date": "2026-12-29",
+        "ytd": 2.99,
+        "fee": null,
+        "sales_fee": null,
+        "notices": [
+          {
+            "title": "博时标普500交易型开放式指数证券投资基金联接基金2026年境外主要市场节假日暂停申购、赎回等交易类业务公告",
+            "date": "2026-12-09",
+            "art_code": "AN202612091832500240",
+            "url": "https://fundf10.eastmoney.com/ggxq_AN202612091832500240.html",
+            "is_recent": false,
+            "in_lookback": true,
+            "parsed": {
+              "parsed_limit": 0,
+              "effective_date": null,
+              "conflict_hint": null,
+              "channel_scope": "all_channels",
+              "confidence": "high",
+              "needs_verify": false,
+              "verify_reason": "",
+              "summary": "暂停申购"
+            }
+          }
+        ],
+        "has_recent_notice": false,
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "018064",
@@ -740,7 +740,7 @@
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "018065",
@@ -768,7 +768,7 @@
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "020988",
@@ -791,12 +791,12 @@
         "tip": "跟踪标的与场内513650一致。",
         "nav": 0.8595,
         "nav_date": "2026-12-30",
-        "ytd": -37.67,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "017028",
@@ -819,7 +819,7 @@
         "tip": "可同步对比场内159612溢价率。",
         "nav": 1.6527,
         "nav_date": "2026-12-29",
-        "ytd": 4.36,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [
@@ -852,7 +852,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "161125",
@@ -875,7 +875,7 @@
         "tip": "注意LOF基金同时存在场内交易价格，场内溢价往往较高，场外申购更划算。",
         "nav": 3.0094,
         "nav_date": "2026-12-29",
-        "ytd": 2.44,
+        "ytd": 3.13,
         "fee": null,
         "sales_fee": null,
         "notices": [
@@ -908,7 +908,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       }
     ],
     "nasdaq100": [
@@ -938,7 +938,7 @@
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "016452",
@@ -961,12 +961,12 @@
         "tip": "单日限额仅2元，已基本失去大额建仓效率，仅适合极小额挂单或配合南方I类。",
         "nav": 2.1365,
         "nav_date": "2026-12-29",
-        "ytd": 4.3,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "016453",
@@ -981,20 +981,20 @@
         "upcoming_hint": "",
         "verify_warning": "",
         "parsed_conflict_hint": "",
-        "agency_limit": 0,
-        "agency_status": "暂停申购",
+        "agency_limit": 2,
+        "agency_status": "限大额",
         "conflict_tag": "每类独立·有服务费",
         "conflict_level": "warn",
         "conflict_detail": "1. 按2026-12-30公告：12月31日起C类(016453)单日限额降至2元，与A/I/T类独立计额。\n2. C类按日计提销售服务费，长期持有成本高于A类与直销I类。",
         "tip": "额度仅2元且有销售服务费，长期配置可直接跳过C类。",
-        "nav": 1.1243,
+        "nav": 2.1263,
         "nav_date": "2026-12-29",
         "ytd": 4.2,
         "fee": null,
-        "sales_fee": "0%",
+        "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "021778",
@@ -1009,17 +1009,17 @@
         "upcoming_hint": "",
         "verify_warning": "",
         "parsed_conflict_hint": "",
-        "agency_limit": null,
-        "agency_status": "限大额",
+        "agency_limit": 0,
+        "agency_status": "暂停申购",
         "conflict_tag": "直销专享F类·留意A/C",
         "conflict_level": "warn",
         "conflict_detail": "1. F类(021778)为广发基金官方App直销专属份额，代销无法购买。\n2. 广发旗下A/C/F份额限额规则需关注公告是否按单类份额独立计算；若独立，可与代销A类(270042)形成互补；若合并，则优先走额度更高的直销F类。",
         "tip": "广发直销F类长期持有满一定期限通常免赎回费且无销售服务费，南方I类砍额度后它是重点关注对象。",
-        "nav": 7.5305,
+        "nav": 1.1243,
         "nav_date": "2026-12-29",
         "ytd": 3.17,
         "fee": null,
-        "sales_fee": null,
+        "sales_fee": "0%",
         "notices": [
           {
             "title": "广发基金管理有限公司关于广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)2027年境外主要交易市场节假日暂停申购赎回等业务的公告",
@@ -1068,7 +1068,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "270042",
@@ -1142,7 +1142,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "006479",
@@ -1216,7 +1216,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "539001",
@@ -1263,7 +1263,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "012752",
@@ -1310,7 +1310,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "000834",
@@ -1366,7 +1366,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "008971",
@@ -1389,7 +1389,7 @@
         "tip": "仅作为额度紧张时的补充选项。",
         "nav": 1.1243,
         "nav_date": "2026-12-29",
-        "ytd": 2.44,
+        "ytd": 1.82,
         "fee": null,
         "sales_fee": "0%",
         "notices": [
@@ -1422,7 +1422,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "015299",
@@ -1445,12 +1445,12 @@
         "tip": "可与场内513300联动比价。",
         "nav": 1.908,
         "nav_date": "2026-12-29",
-        "ytd": 5.86,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "016055",
@@ -1473,7 +1473,7 @@
         "tip": "关注代销实盘额度即可。",
         "nav": 1.985,
         "nav_date": "2026-12-29",
-        "ytd": 5.62,
+        "ytd": 2.44,
         "fee": null,
         "sales_fee": null,
         "notices": [
@@ -1497,7 +1497,7 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "016532",
@@ -1525,7 +1525,7 @@
         "sales_fee": null,
         "notices": [],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "040046",
@@ -1581,7 +1581,7 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "018043",
@@ -1637,7 +1637,7 @@
           }
         ],
         "has_recent_notice": false,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "019172",
@@ -1684,7 +1684,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       },
       {
         "code": "161130",
@@ -1705,11 +1705,11 @@
         "conflict_level": "danger",
         "conflict_detail": "A类(161130)与C类(012870)全渠道合并计额。",
         "tip": "LOF基金请优先在场外申购，切勿误买高溢价场内份额。",
-        "nav": 1.1243,
+        "nav": 4.1693,
         "nav_date": "2026-12-29",
         "ytd": 5.42,
         "fee": null,
-        "sales_fee": "0%",
+        "sales_fee": null,
         "notices": [
           {
             "title": "关于旗下部分基金2026年12月25日暂停申购、赎回、转换、定期定额投资业务的提示性公告",
@@ -1731,7 +1731,7 @@
           }
         ],
         "has_recent_notice": true,
-        "synced_at": "12-31 15:45"
+        "synced_at": "12-31 16:13"
       }
     ]
   }
